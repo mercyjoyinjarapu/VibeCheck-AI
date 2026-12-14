@@ -1,0 +1,169 @@
+================================================================
+  VibeCheck AI  –  TCS Hackathon Demo Script
+  "Check the factory vibes before things go wrong."
+================================================================
+
+----------------------------------------------------------------
+90-SECOND PROJECT EXPLANATION  (Member 4 speaks)
+----------------------------------------------------------------
+"Good [morning/afternoon]. We are Team VibeCheck AI.
+
+Manufacturing companies lose millions every year to unplanned
+production downtime — caused by machine failures, material
+shortages, quality defects and workforce gaps.
+
+Our solution, VibeCheck AI, is an AI-enabled early warning system
+that monitors all these factors in real time, detects anomalies
+before they become failures, and tells operators exactly what to
+do and why.
+
+We use Isolation Forest — a proven unsupervised machine learning
+algorithm — to detect unusual patterns in machine sensor data.
+We then apply a weighted risk-scoring model to calculate a risk
+score from 0 to 100 for every machine reading, classify it as
+LOW, MEDIUM or HIGH, and generate an explainable alert with a
+specific preventive action.
+
+The entire system runs on a professional Streamlit dashboard with
+eight sections — from an executive overview to a live scenario
+simulator that evaluators can interact with right now.
+
+Let me hand over to our technical team for the demonstration."
+
+----------------------------------------------------------------
+3-MINUTE TECHNICAL DEMONSTRATION
+----------------------------------------------------------------
+
+[0:00 – 0:20]  MEMBER 1 – Executive Overview
+  - Open the dashboard at http://localhost:8501
+  - Point to the 5 KPI cards: machines, efficiency, HIGH/MEDIUM/LOW alerts
+  - Show the Risk Score Over Time chart — highlight the spikes
+  - "This is the factory health at a glance."
+
+[0:20 – 0:50]  MEMBER 3 – Scenario Simulator (MOST IMPORTANT)
+  - Navigate to Scenario Simulator
+  - Load "Scenario 1 – Normal Operations"
+    → Show risk score ~15, category LOW, gauge is green
+    → "Healthy factory. No alerts."
+
+  - Load "Scenario 2 – Machine Overheating"
+    → Temperature jumps to 118°C
+    → Risk score jumps to HIGH (60+)
+    → Gauge turns red
+    → Alert appears: "Inspect cooling system, reduce load"
+    → "The AI detected overheating and told us exactly what to do."
+
+  - Load "Scenario 3 – Abnormal Vibration"
+    → Vibration 8.5 mm/s → HIGH risk
+    → "Bearing wear or misalignment detected."
+
+  - Load "Scenario 4 – Raw Material Shortage"
+    → Stock drops to 55 units → IMMEDIATE alert
+    → "Production stoppage risk within hours."
+
+  - Load "Scenario 5 – Quality Deterioration"
+    → Defect rate 20% → HIGH risk
+    → "Halt production, recalibrate equipment."
+
+[0:50 – 1:10]  MEMBER 2 – AI Early Warning Centre
+  - Navigate to AI Early Warning Centre
+  - Show the list of IMMEDIATE and URGENT alerts
+  - Filter by area: Machine Health
+  - "Every alert has a reason and a recommended action — this is
+    explainable AI, not a black box."
+
+[1:10 – 1:30]  MEMBER 1 – Machine Health + Data
+  - Navigate to Machine Health
+  - Show the temperature and vibration box plots
+  - "Red dots above the threshold lines are the anomalies our
+    Isolation Forest model flagged."
+  - Briefly show manufacturing_data.csv structure
+
+[1:30 – 3:00]  MEMBER 4 – Q&A and Wrap-up
+
+----------------------------------------------------------------
+TEAM MEMBER SPEAKING RESPONSIBILITIES
+----------------------------------------------------------------
+Member 1 (Backend)   : Executive Overview, Machine Health, AI methodology
+Member 2 (Data)      : Dataset explanation, AI Early Warning Centre
+Member 3 (Frontend)  : Scenario Simulator live demo (most screen time)
+Member 4 (AI/Comms)  : 90-second intro, Q&A, closing statement
+
+----------------------------------------------------------------
+LIKELY TCS EVALUATOR QUESTIONS AND ANSWERS
+----------------------------------------------------------------
+
+Q: What ML algorithm did you use?
+A: Isolation Forest from scikit-learn. It is an unsupervised
+   anomaly detection algorithm that isolates outliers by randomly
+   partitioning data. It works well with no labelled failure data,
+   which is realistic for most factories.
+
+Q: How accurate is your model?
+A: We use simulated data with ~20% injected anomalies. The
+   Isolation Forest is configured with contamination=0.20 to match
+   this. We do not claim real-world accuracy — this is a prototype.
+   In production, the model would be retrained on real sensor data
+   with labelled failure events.
+
+Q: Why not use a supervised model like Random Forest?
+A: Supervised models require labelled historical failure data, which
+   most factories do not have readily available. Isolation Forest
+   works without labels, making it practical for real deployment.
+   Once labelled data accumulates, we can upgrade to supervised
+   classification.
+
+Q: How is the risk score calculated?
+A: Each parameter (temperature, vibration, stock, defect rate, etc.)
+   is scored 0-100 based on how far it deviates from safe thresholds.
+   These scores are combined using a weighted average where machine
+   health parameters carry the highest weight (40% combined).
+
+Q: Can this connect to real factory data?
+A: Yes. The load_data() function in risk_engine.py can be replaced
+   with a database query or API call to a SCADA or IoT platform.
+   The rest of the pipeline remains unchanged.
+
+Q: What is the business impact?
+A: Industry studies show predictive maintenance can reduce unplanned
+   downtime by 30-50% and maintenance costs by 10-25%. For a factory
+   producing 500 units/shift, even a 10% efficiency improvement
+   represents significant revenue recovery.
+
+Q: How does the Scenario Simulator work?
+A: It calls score_single() in risk_engine.py with the slider values,
+   runs the same risk-scoring logic used on real data, and instantly
+   returns the risk score, category, factor breakdown and alerts.
+   No retraining is needed — it is pure inference.
+
+Q: What are the limitations?
+A: 1. Simulated data — not real factory readings.
+   2. Isolation Forest detects anomalies, not guaranteed failures.
+   3. Thresholds are manually set — they should be calibrated per
+      machine type in a real deployment.
+   4. No real-time streaming — data is batch-loaded from CSV.
+
+----------------------------------------------------------------
+BUSINESS IMPACT SUMMARY
+----------------------------------------------------------------
+- Reduces unplanned downtime through early warning
+- Prioritises maintenance actions (IMMEDIATE vs URGENT vs MONITOR)
+- Reduces quality scrap costs by catching defect trends early
+- Prevents production stoppages from material shortages
+- Gives management a single-screen factory health view
+- Explainable AI builds operator trust and adoption
+
+----------------------------------------------------------------
+FUTURE SCOPE
+----------------------------------------------------------------
+- Real-time IoT sensor integration (AWS IoT Core)
+- LSTM forecasting for time-series failure prediction
+- ERP integration for live inventory data
+- Mobile alerts via SMS/email
+- Cloud deployment on AWS (EC2, S3, CloudWatch)
+- Digital twin simulation for what-if analysis
+- Multi-factory support with centralised monitoring
+
+================================================================
+  Good luck, Team VibeCheck AI!
+================================================================
